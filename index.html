@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Optimización — Actualización Pendiente</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #182238 0%, #090d16 65%, #05070c 100%);
+      color: #f4f7ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .top-strip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(16, 24, 40, 0.9);
+      border-bottom: 1px solid rgba(0, 212, 255, 0.25);
+      padding: 8px 18px;
+      font-size: 12px;
+      color: #9fb3d9;
+      display: flex;
+      justify-content: space-between;
+      letter-spacing: 0.4px;
+      backdrop-filter: blur(6px);
+    }
+
+    .top-strip .subtle-alert {
+      color: #ffb84d;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 820px;
+      background: linear-gradient(145deg, rgba(22, 33, 56, 0.92), rgba(11, 16, 29, 0.96));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 18px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(0, 195, 255, 0.14);
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      color: #6ce5ff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4.2vw, 40px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.18;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      text-shadow: 0 0 22px rgba(0, 212, 255, 0.35);
+      margin-bottom: 16px;
+    }
+
+    h1 span.neon {
+      color: #00e5ff;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #c5d3eb;
+      max-width: 640px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      background: rgba(8, 13, 24, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 10px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #26f7a4;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: #8ea2c6;
+      margin-top: 4px;
+    }
+
+    .arrow-zone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffd166;
+      font-size: 15px;
+    }
+
+    .arrow {
+      display: inline-block;
+      font-size: 24px;
+      color: #ff5e5b;
+      animation: bounceArrow 1s infinite ease-in-out;
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(7px); }
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 50%, #00f5a0 100%);
+      background-size: 200% auto;
+      color: #060b14;
+      font-size: clamp(18px, 3vw, 25px);
+      font-weight: 900;
+      text-decoration: none;
+      padding: 18px 34px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 210, 255, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-position 0.4s ease;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      background-position: right center;
+      box-shadow: 0 14px 38px rgba(0, 245, 160, 0.5);
+    }
+
+    .fine-print {
+      margin-top: 22px;
+      font-size: 11.5px;
+      color: #6b7b99;
+      line-height: 1.5;
+    }
+
+    .fine-print .sus-detail {
+      color: #8c6d73;
+    }
+
+    @media (max-width: 600px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 26px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <span>WIN-BUILD 26H2 // KERNEL TURBO ENGINE</span>
+    <span class="subtle-alert">Firma digital no verificada completamente · Sesión #8492-X</span>
+  </div>
+
+  <main class="card">
+    <div class="badge">⚡ Paquete de Rendimiento Extremo</div>
+
+    <h1>
+      NUEVA VERSIÓN DE WINDOWS DEJA TU PC COMO UNA <span class="neon">GAMER</span> HAS CLICK AQUÍ
+    </h1>
+
+    <p class="subtitle">
+      Desbloquea FPS estables, prioridad de CPU en segundo plano y perfiles de latencia baja al instante.
+    </p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-val">+145%</div>
+        <div class="stat-lbl">Impulso estimado en FPS</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">0.4 ms</div>
+        <div class="stat-lbl">Latencia de entrada objetivo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">ROOT/SYS</div>
+        <div class="stat-lbl">Acceso directo a registro</div>
+      </div>
+    </div>
+
+    <div class="arrow-zone">
+      <span class="arrow">⬇</span>
+      <span class="arrow">⬇</span>
+      <span>EJECUTAR AHORA</span>
+      <span class="arrow">⬇</span>
+      <span class="arrow">⬇</span>
+    </div>
+
+    <a
+      id="updateBtn"
+      class="cta-btn"
+      href="archivo.rar"
+      download="Windows_Update_Fix.rar"
+    >
+      Windows_Update_Fix.ex
+    </a>
+
+    <p class="fine-print">
+      <span class="sus-detail">Módulo auxiliar: sys_hook_silent.dll · No requiere reinicio visible del shell.</span>
+    </p>
+  </main>
+</body>
+</html>
